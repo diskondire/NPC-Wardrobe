@@ -1,0 +1,21 @@
+# NPC Wardrobe
+
+Standalone, experimental tools for inspecting GTA VI 1.0.2.1 single-player wardrobe data with VISE 0.9.7. No NPC creation, equipment changes, or game memory writes. The optional garment pass temporarily streams wardrobe assets. It may cause significant frame hitches.
+
+## Quick start
+
+Use Python 3.11+, Git and your own local installation. No player mod or Kerosene installation is required. These scripts need trusted local checkouts of [Kerosene](https://github.com/ACDevkit/Kerosene) at aabebecc18709a9af2806f5972e1ed8faa83bd23 and [VISE](https://github.com/letilav0/VISE) at 76e5dab6a5d1f429a4323a86f4b5f10b5ce341d9 under refs/kero and refs/vise for classification. Use fresh checkouts at those commits. The classifier imports the pinned Kerosene kit parser and label helpers. Keep generated files in local/.
+
+Prepare local/scope.csv with columns model,vise_key,lab_permission. Use the model's name and its uppercase 16-digit VISE hex key with 0x prefix. A blank key stays unresolved. Only explicitly reviewed human models labelled Manual or Batch are selected for component inspection. Any other label means list only. These labels do not authorize spawning.
+
+1. Generate a list reader with `python inventory.py local/scope.csv local S01`. Copy local/scan.luau into the VISE scripts folder during single-player free roam. It runs once on load. Wait for the matching end record in vise.log, remove the script, then run the same command with `--log PATH_TO_VISE_LOG`.
+2. Inspect local/inventory.csv. To retrieve components for the reviewed subset run `python collect_garments.py local --prepare G01`. Deploy local/garments.luau the same way. Remove it after the end record. Keep unique alphanumeric tags for each attempt.
+3. Run `python collect_garments.py local --runs G01 --log PATH_TO_VISE_LOG`. After interruptions use --partial --prepare G02 and retain completed logs. Supply all tags in order for the final merge. Investigate any native errors before resuming.
+4. Run `python classify_garments.py local refs` and `python garment_viewer.py local`. Open local/Clothing-catalogue.html offline.
+5. Run `python -B -m unittest` for offline checks.
+
+The model key and outfit ID together identify a look. The second word of the model look record points by hash to a loaded kit. Zero-pack entries reference other kits. Preserve pair order and multiplicity. Use the 16-digit pack-then-item key to join Outfit-clothing.csv with Item-variants.csv. The optional Appearance-evidence.csv input uses key,outfit,pairs,times with space-separated pairs for prior readback comparisons.
+
+See [VISE's wardrobe layout](https://github.com/letilav0/VISE/blob/76e5dab6a5d1f429a4323a86f4b5f10b5ce341d9/docs/re-deep/wardrobe-ped-models-1.0.2.1.md) and [Kerosene's kit research](https://github.com/ACDevkit/Kerosene/blob/aabebecc18709a9af2806f5972e1ed8faa83bd23/research/wardrobe/NOTES.md). The list pass uses checked reads. The component pass assumes human catalogue 0 and one active request. Never infer spawn safety, garment visibility, fit or eligibility from these results. Names and style cues are estimates. Retain unknowns and review mixed evidence.
+
+Private research project. No game assets, personal game logs, upstream catalogues or third-party source trees are distributed.
