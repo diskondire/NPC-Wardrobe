@@ -2,9 +2,9 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from classify_garments import summarize
-from inventory import inventory
-from wardrobe import Wardrobe
+from research.classify_garments import summarize
+from research.inventory import inventory
+from sdk import Wardrobe
 
 
 class Coverage(unittest.TestCase):

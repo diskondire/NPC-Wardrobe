@@ -1,6 +1,6 @@
 """Local, game-independent lookup by model and outfit ID."""
 from pathlib import Path
-from model_looks import read_csv
+from sdk._csv import read_csv
 
 
 class Wardrobe:

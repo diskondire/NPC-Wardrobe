@@ -1,9 +1,11 @@
-# Python and export reference
+# SDK
 
-Run from the repository root with a [completed export](quickstart.md). The library reads two CSV files and makes no game calls.
+[Project home](../README.md) · [Explorer](../explorer/README.md) · [Findings](../docs/findings.md)
+
+Run from the repository root with a [completed export](../research/README.md). The library reads two CSV files and makes no game calls.
 
 ```python
-from wardrobe import Wardrobe
+from sdk import Wardrobe
 
 db = Wardrobe("local")
 key = "0x05FE32FB3876D61D"
@@ -43,15 +45,15 @@ The style column preserves mixed cues. The focus column prioritizes a single spe
 
 To compare historical observations, put Appearance-evidence.csv in the export folder before classification. It needs key, outfit, pairs and times. The comparison preserves duplicate counts.
 
-To combine disjoint completed exports for the same build, run `python combine.py local/combined local/set1 local/set2`. Classify and generate the viewer using local/combined as the folder.
+To combine disjoint completed exports for the same build, run `python -m research.combine local/combined local/set1 local/set2`. Classify and generate the viewer using local/combined as the folder.
 
 ## Use the results without Python in the game
 
 Python is a build-time dependency. A mod can use a small generated file instead of importing the reader or running a Python process. From the repository root, after the first export, choose one of these examples.
 
 ```powershell
-python export_looks.py local 0x05FE32FB3876D61D local/looks.luau --outfit 0x0340C39B
-python export_looks.py local 0x05FE32FB3876D61D local/looks.json --category Shoes
+python -m sdk.export local 0x05FE32FB3876D61D local/looks.luau --outfit 0x0340C39B
+python -m sdk.export local 0x05FE32FB3876D61D local/looks.json --category Shoes
 ```
 
 Use --cue formal to include looks containing a formal cue, including mixed looks. The exporter refuses to overwrite existing files. Review the chosen entries and applicable distribution terms before packaging any generated data.

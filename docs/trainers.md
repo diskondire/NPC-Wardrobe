@@ -23,4 +23,4 @@ A reverse lookup from a wardrobe item to models and outfit indices could help us
 
 In the tested build, the first word of a 32-byte look entry gave the outfit ID. The second word identified a root in the loaded kit catalogue. A single temporary request made other looks for that model accessible. Zero-pack entries referenced nested kits. Expand in order, preserve duplicates and reject cycles. The current component reader assumes human catalogue 0.
 
-Do not reuse an outfit ID across models without verifying its owner. Release each accepted request, stop on native errors and distinguish unresolved data from an empty outfit. See [observed coverage](findings.md) and [field definitions](api.md).
+Do not reuse an outfit ID across models without verifying its owner. Release each accepted request, stop on native errors and distinguish unresolved data from an empty outfit. See [observed coverage](findings.md) and [field definitions](../sdk/README.md).

@@ -5,8 +5,8 @@ import argparse
 import json
 import re
 
-from collect_garments import catalogue, expand, verify, ZERO
-from model_looks import wardrobe, kit_reader, RULES, source, read_csv, write_csv
+from research.collect_garments import catalogue, expand, verify, ZERO
+from research.model_looks import wardrobe, kit_reader, RULES, source, read_csv, write_csv
 
 PATTERNS = {k:re.compile(v, re.I) for k,v in {
     **RULES,

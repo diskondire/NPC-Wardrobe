@@ -1,38 +1,35 @@
 # NPC Wardrobe
 
-Find a GTA VI character’s predefined outfits and inspect their clothing before spawning the character. Use the offline viewer to browse a local export, or query it from Python.
+Browse predefined GTA VI outfits, look up the components behind a character’s appearance, and export selected looks for a mod.
 
-**Research preview** · Single-player GTA VI 1.0.2.1 · VISE 0.9.7 · Python 3.11+
+| Choose a starting point | What you get | Needs a running game? |
+| --- | --- | --- |
+| [Explorer](explorer/) | Searchable HTML catalogue you can open offline | No |
+| [SDK](sdk/) | Python queries, Luau data modules and JSON exports | No |
+| [Research Tools](research/) | VISE readers and scripts to generate your own catalogue | Only for live reads |
 
-| I want to… | Start here |
-| --- | --- |
-| Try one character in my own game | [First export](docs/quickstart.md) |
-| Search by garment or style | [Python examples and CSV fields](docs/api.md) |
-| Use the data in a Luau or C++ mod | [Export a small module or JSON file](docs/api.md#use-the-results-without-python-in-the-game) |
-| Add outfit browsing to a trainer | [Trainer integration notes](docs/trainers.md) |
-| Check how reliable the results are | [Findings and limitations](docs/findings.md) |
+## Try it without the game
 
-## Try a query
+From the repository root with Python 3.11 or newer, run the following commands. The demo uses fictional identifiers and needs no additional packages.
 
-After the [first export](docs/quickstart.md), run this from the repository root.
-
-```python
-from wardrobe import Wardrobe
-
-db = Wardrobe("local")
-model = next(iter(db.models))
-for look in db.looks(model, category="Shoes"):
-    print(look["outfit_id"], look["categories"])
+```sh
+python -m explorer --demo
+python -m sdk.export local/demo 0x0000000000000001 local/demo/shoes.json --category Shoes
 ```
 
-The reader never creates a character or equips clothing. The optional second pass temporarily requests wardrobe assets and can cause frame hitches. The viewer and Python queries run offline.
+Open **local/demo/Clothing-catalogue.html** to see the two sample outfits. Inspect **shoes.json** to see the export format. The exporter refuses to overwrite an existing file.
 
-## What’s included
+## Use real data
 
-- A list reader and an optional clothing reader for VISE
-- A local catalogue generator and searchable HTML viewer
-- Python queries, [offline tests](docs/quickstart.md#offline-tests) and a [validation report](docs/findings.md)
+Start with [one model in Research Tools](research/README.md). The live readers target single-player GTA VI 1.0.2.1 with VISE 0.9.7. The component pass temporarily streams clothing and may cause frame hitches. The readers do not spawn or dress NPCs.
 
-Generate the data locally. The repository excludes game assets and private logs. No RydeME installation is required.
+Use [the SDK export guide](sdk/README.md#use-the-results-without-python-in-the-game) to generate just the records your mod needs. Your mod supplies its own runtime code. Players do not need this repository or Python to use a bundled data module.
 
-Built using research from [VISE](https://github.com/letilav0/VISE) and [Kerosene](https://github.com/ACDevkit/Kerosene). See [dependencies and credits](docs/quickstart.md#dependencies-and-credits) for exact versions.
+## For developers
+
+- [Trainer integration](docs/trainers.md) covers model keys, outfit IDs and component matching.
+- [Validation findings](docs/findings.md) separate catalogue coverage from in-game evidence.
+- Run `python -B -m unittest` to test the tools offline.
+- Updating an older checkout? Use `python -m explorer`, `python -m sdk.export` and `python -m research.scope` from the root. Import `Wardrobe` from `sdk`. Existing export folders still work.
+
+Private research preview. Game assets and local exports stay outside Git. Built with [VISE and Kerosene research](research/README.md#dependencies-and-credits).

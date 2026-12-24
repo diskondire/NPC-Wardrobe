@@ -1,6 +1,7 @@
 """Offline inventory of predefined NPC looks and observed appearances. No game API."""
 import argparse
 import csv
+from sdk._csv import read_csv
 import importlib
 import io
 import json
@@ -86,15 +87,8 @@ RULES = {
 }
 
 
-def read_csv(path):
-    with path.open(encoding='utf-8-sig', newline='') as handle:
-        return list(csv.DictReader(handle))
-
-
 def write_csv(path, rows, fields):
     with path.open('w', encoding='utf-8-sig', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)
-
-

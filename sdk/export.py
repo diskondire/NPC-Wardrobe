@@ -3,7 +3,7 @@ import argparse
 import json
 import re
 from pathlib import Path
-from wardrobe import Wardrobe
+from sdk import Wardrobe
 
 
 def make_records(db, key, cue=None, category=None, outfit=None):

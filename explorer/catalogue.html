@@ -1,25 +1,5 @@
-"""Produce a self-contained local catalogue that retains the full pair lists."""
-import json
-import sys
-from pathlib import Path
-from model_looks import read_csv
-
-
-def build(folder):
-    items, positions, models = [], {}, {}
-    for r in read_csv(folder/'Item-variants.csv'):
-        positions[r['pair']] = len(items)
-        items.append([r[k] for k in ('pair','category','slot','name','evidence','kind','slot_id','cues','hints')])
-    for row in read_csv(folder/'Outfit-clothing.csv'):
-        d = models.setdefault(row['model_key'], [row['model'],row['kit'],[]])
-        d[2].append([int(row['index_zero_based']), row['outfit_id'],row['style'],row['cues'],
-                     row['weaker_cues'],row['prior_readback'],[positions[p] for p in row['pairs'].split()],row['focus']])
-    payload = json.dumps([items,models],ensure_ascii=True,separators=(',',':')).replace('<',r'\u003c')
-    (folder/'Clothing-catalogue.html').write_text(PAGE.replace('__DATA__',payload),encoding='utf8')
-
-
-PAGE = """<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>NPC Laboratory · Clothing catalogue</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>NPC Wardrobe · Explorer</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#203145;font:15px/1.45 system-ui}
 header{background:#102739;color:white;padding:20px 4vw;display:flex;align-items:center;gap:15px;flex-wrap:wrap}
@@ -41,7 +21,7 @@ td small{font-size:12px}td code{white-space:nowrap}.scroll{overflow:auto;margin-
 #meta{display:block;margin:4px 0 10px}#tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:14px 0}
 @media(max-width:860px){main{display:block}aside{position:static;height:290px;margin-bottom:14px}header strong{margin:0}article{padding:12px}}
 </style>
-<header><b>NPC Laboratory</b><span>Clothing catalogue</span><strong id=total></strong></header>
+<header><b>NPC Wardrobe</b><span>Explorer</span><strong id=total></strong></header>
 <main><aside><input type=search id=q aria-label="Search catalogue" placeholder="Model, garment, outfit ID or item">
 <div class=filters><select id=style aria-label="Style"><option value="">All styles</option></select>
 <select id=prior aria-label="Readback"><option value="">All records</option><option>match</option><option>hair color only</option><option>differs</option><option>table only</option></select></div>
@@ -59,7 +39,7 @@ el('total').textContent=num(keys.length)+' models  ·  '+num(total)+' outfits';
 const styles=new Set(); keys.forEach(k=>models[k][2].forEach(r=>styles.add(r[2])));
 [...styles].sort().forEach(s=>el('style').add(new Option(s,s)));
 const text=items.map(v=>[...v,'0x'+v[0].slice(8),'0x'+v[0].slice(0,8)].join(' ').toLowerCase());
-let active='0x05FE32FB3876D61D',matches=new Map(),openID='0x0340C39B';
+let active=keys[0],matches=new Map(),openID=models[active]?.[2][0]?.[1];
 function display(){
  const m=models[active], rows=matches.get(active)||[];
  el('title').textContent=m?.[0]||'No results';
@@ -110,7 +90,4 @@ function search(){
 }
 let timer;el('q').oninput=()=>{clearTimeout(timer);timer=setTimeout(search,120)};
 el('style').onchange=el('prior').onchange=search;el('all').onchange=display;search();
-</script></html>"""
-
-if __name__ == '__main__':
-    build(Path(sys.argv[1]))
+</script></html>

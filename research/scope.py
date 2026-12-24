@@ -3,7 +3,7 @@ import argparse
 import csv
 import re
 from pathlib import Path
-from model_looks import source
+from research.model_looks import source
 
 
 def models(refs):
@@ -34,4 +34,3 @@ if __name__ == '__main__':
     parser.add_argument('output',type=Path)
     parser.add_argument('selected',nargs='*')
     create(**vars(parser.parse_args()))
-

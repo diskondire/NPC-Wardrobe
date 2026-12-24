@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from collect_garments import catalogue, merge, verify
+from research.collect_garments import catalogue, merge, verify
 
 
 def combine(folders, target):

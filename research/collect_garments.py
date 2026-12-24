@@ -30,7 +30,7 @@ def render(models, run):
     verify(re.fullmatch('[A-Z0-9]{1,8}', run) and models, 'invalid job')
     jobs = ' '.join(f"{k[2:]}:{v['kit'][2:]}:{len(v['ids'])}:{v['ids'][0][2:]}"
                     for k, v in models.items())
-    template = Path(__file__).with_name('read_garments.luau.in').read_text()
+    template = Path(__file__).parent.joinpath('templates', 'read_garments.luau.in').read_text()
     return template.replace('@RUN@', run).replace('@JOBS@', jobs)
 
 

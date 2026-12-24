@@ -1,6 +1,6 @@
 import json
 import unittest
-from export_looks import make_records, serialize
+from sdk.export import make_records, serialize
 
 
 class Example:

@@ -3,7 +3,7 @@ import argparse
 import json
 import re
 from pathlib import Path
-from collect_looks import collect, read, rows, require
+from research.collect_looks import collect, read, rows, require
 
 
 def inventory(scope, folder, run, log=None):
@@ -13,7 +13,7 @@ def inventory(scope, folder, run, log=None):
     require(0<len(keys)<=3000 and len(keys)==sum(bool(r['vise_key']) for r in records),'check keys')
     folder.mkdir(exist_ok=True,parents=True)
     if not log:
-        src=Path(__file__).with_name('read_looks.luau.in').read_text()
+        src=Path(__file__).parent.joinpath('templates', 'read_looks.luau.in').read_text()
         script=src.replace('@RUN@',run).replace('@COUNT@',str(len(keys))).replace(
             '@KEYS@',' '.join(k[2:] for k in keys))
         (folder/'scan.luau').write_text(script,encoding='utf8')

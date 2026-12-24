@@ -1,4 +1,6 @@
-# First export
+# Research Tools
+
+[Project home](../README.md) · [Explorer](../explorer/README.md) · [Findings](../docs/findings.md)
 
 Start with one model in single-player free roam. Use the exact supported build. The scripts rely on build-specific memory layouts. They start automatically when VISE loads them.
 
@@ -18,7 +20,7 @@ git -C refs/kero checkout --detach aabebecc18709a9af2806f5972e1ed8faa83bd23
 ## 1. Select a model
 
 ```powershell
-python scope.py refs local/scope.csv a_f_m_aa_corporate_formal_mixed_high_00
+python -m research.scope refs local/scope.csv a_f_m_aa_corporate_formal_mixed_high_00
 ```
 
 Omit the model name to generate all 2,530 VISE entries. The generator refuses to overwrite an existing scope. Keep all output under the ignored local directory.
@@ -36,13 +38,13 @@ For this one-model example, change ListOnly to Manual in the CSV before continui
 ```powershell
 $game = Read-Host "Game directory containing vise.log"
 $log = Join-Path $game "vise.log"
-python inventory.py local/scope.csv local S01
+python -m research.inventory local/scope.csv local S01
 ```
 
 Copy local/scan.luau into the game's scripts directory. Wait for `[NPCLooks S01] end` in vise.log, then remove that script. Use unique uppercase letters and digits for each new run tag, up to eight characters.
 
 ```powershell
-python inventory.py local/scope.csv local S01 --log $log
+python -m research.inventory local/scope.csv local S01 --log $log
 ```
 
 Inspect local/inventory.csv. The example model had 40 IDs in our run. If you need only IDs, stop here. If no models qualify for clothing retrieval, review the scope and inventory before proceeding.
@@ -50,15 +52,15 @@ Inspect local/inventory.csv. The example model had 40 IDs in our run. If you nee
 ## 3. Read clothing components
 
 ```powershell
-python collect_garments.py local --prepare G01
+python -m research.collect_garments local --prepare G01
 ```
 
 Copy local/garments.luau into scripts. Wait for `[Cloth G01] end` then remove it. This pass temporarily streams one model’s outfit at a time. Frame hitches are possible.
 
 ```powershell
-python collect_garments.py local --runs G01 --log $log
-python classify_garments.py local refs
-python garment_viewer.py local
+python -m research.collect_garments local --runs G01 --log $log
+python -m research.classify_garments local refs
+python -m explorer local
 ```
 
 Open local/Clothing-catalogue.html. Select an outfit to see clothing names and evidence. Check the box to include base appearance and unknown components.
@@ -68,10 +70,10 @@ Open local/Clothing-catalogue.html. Select an outfit to see clothing names and e
 Remove the active reader and investigate any error. Before restarting the game, archive completed records and prepare the remaining work.
 
 ```powershell
-python collect_garments.py local --runs G01 --log $log --partial --prepare G02
+python -m research.collect_garments local --runs G01 --log $log --partial --prepare G02
 ```
 
-Run the new script as in step 3. If both runs are in the same log, collect with `--runs G01 G02 --log $log`. If the log was replaced, save just the tagged G02 lines to local/G02.log and run `python collect_garments.py local --runs G01 G02` using the archived logs. The final merge checks completed blocks and rejects incomplete coverage.
+Run the new script as in step 3. If both runs are in the same log, collect with `--runs G01 G02 --log $log`. If the log was replaced, save just the tagged G02 lines to local/G02.log and run `python -m research.collect_garments local --runs G01 G02` using the archived logs. The final merge checks completed blocks and rejects incomplete coverage.
 
 ## Offline tests
 
@@ -79,4 +81,4 @@ Run the new script as in step 3. If both runs are in the same log, collect with 
 python -B -m unittest
 ```
 
-The unit tests use synthetic data and need neither game access nor upstream checkouts. See the [API guide](api.md) for further examples.
+The unit tests use synthetic data and need neither game access nor upstream checkouts. See the [API guide](../sdk/README.md) for further examples.

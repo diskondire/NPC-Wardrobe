@@ -1,7 +1,7 @@
 import unittest
 
-from collect_garments import ZERO, expand, merge, read_log, render
-from classify_garments import describe, summarize
+from research.collect_garments import ZERO, expand, merge, read_log, render
+from research.classify_garments import describe, summarize
 
 KEY = '0102030405060708'
 ITEM = 'ABCDEF01'
