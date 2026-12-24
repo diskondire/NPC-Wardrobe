@@ -21,3 +21,4 @@ For real data, follow the [first export guide](research/README.md) and [SDK exam
 The readers use build-specific tables and can cause frame hitches. Clothing labels are estimates. Matching component hashes cannot confirm visible fit or passenger behaviour. The separate experimental spawner, game assets, catalogues and raw logs stay local.
 
 See [VISE and Kerosene credits](research/README.md#dependencies-and-credits).
+See the [standalone research handoff](docs/consolidation.md) for offline verification and local laboratory sources.

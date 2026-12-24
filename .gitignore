@@ -5,3 +5,4 @@ __pycache__/
 *.json
 *.luau
 refs/
+/research/replay/*.luau.in
