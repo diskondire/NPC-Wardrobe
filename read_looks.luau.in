@@ -95,7 +95,7 @@ local function tick()
     local batch=read(slots+scanned*8,n*8)
     local first=scanned
     for i=0,n-1 do
-        if i>0 and vise.time.clock()-started>0.00055 then break end
+        if i>0 and vise.time.clock()-started>0.035 then break end
         scanned+=1
         if bit32.extract(buffer.readu8(occupied,math.floor((i+bit)/8)),(i+bit)%8,1)==0 then continue end
         local p=ptr(batch,i*8)
