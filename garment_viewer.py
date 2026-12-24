@@ -13,7 +13,7 @@ def build(folder):
     for row in read_csv(folder/'Outfit-clothing.csv'):
         d = models.setdefault(row['model_key'], [row['model'],row['kit'],[]])
         d[2].append([int(row['index_zero_based']), row['outfit_id'],row['style'],row['cues'],
-                     row['weaker_cues'],row['prior_readback'],[positions[p] for p in row['pairs'].split()]])
+                     row['weaker_cues'],row['prior_readback'],[positions[p] for p in row['pairs'].split()],row['focus']])
     payload = json.dumps([items,models],ensure_ascii=True,separators=(',',':')).replace('<',r'\u003c')
     (folder/'Clothing-catalogue.html').write_text(PAGE.replace('__DATA__',payload),encoding='utf8')
 
@@ -66,10 +66,10 @@ function display(){
  el('meta').textContent=m?active+'   ·   Kit '+m[1]:'';
  el('shown').textContent=m?rows.length+' of '+m[2].length+' outfits':'Try another term or clear the filters.';
  const dest=el('looks');dest.replaceChildren();
- for(const [i,id,style,cue,hint,prior,refs] of rows){
+ for(const [i,id,style,cue,hint,prior,refs,focus] of rows){
   const d=document.createElement('details'),s=node('summary','#'+i);
   const parts=refs.map(x=>items[x]),clothes=parts.filter(v=>v[1]);
-  s.append(node('code',id),node('span',cue||style,'cue'+(cue?'':' weak')),node('small',prior+' · '+clothes.length+' clothing and accessory slots · '+parts.length+' components'+(hint?' · weaker hints: '+hint:'')));
+  s.append(node('code',id),node('span',cue||style,'cue'+(cue?'':' weak')),node('small',prior+(focus!==style?' · specific cue '+focus:'')+' · '+clothes.length+' clothing and accessory slots · '+parts.length+' components'+(hint?' · weaker hints: '+hint:'')));
   s.append(node('small',clothes.map(v=>v[1]).join('  /  ')));
   d.append(s);dest.append(d);
   function fill(){

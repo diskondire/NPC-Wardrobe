@@ -19,3 +19,20 @@ The model key and outfit ID together identify a look. The second word of the mod
 See [VISE's wardrobe layout](https://github.com/letilav0/VISE/blob/76e5dab6a5d1f429a4323a86f4b5f10b5ce341d9/docs/re-deep/wardrobe-ped-models-1.0.2.1.md) and [Kerosene's kit research](https://github.com/ACDevkit/Kerosene/blob/aabebecc18709a9af2806f5972e1ed8faa83bd23/research/wardrobe/NOTES.md). The list pass uses checked reads. The component pass assumes human catalogue 0 and one active request. Never infer spawn safety, garment visibility, fit or eligibility from these results. Names and style cues are estimates. Retain unknowns and review mixed evidence.
 
 Private research project. No game assets, personal game logs, upstream catalogues or third-party source trees are distributed.
+
+## Python queries
+
+After generating the CSV reports, use the library from the repository root. Supply the full string key including the 0x prefix.
+
+```python
+from wardrobe import Wardrobe
+db = Wardrobe("local")
+key = next(iter(db.models))
+for look in db.looks(key, category="Shoes"):
+    parts = list(db.components(key, look["outfit_id"]))
+    print(look["outfit_id"], look["style"], parts)
+```
+
+Use include_all=True on components to include body parts and unidentified components. The default omits those. An unrecognized component can still be a garment. The focus column makes outfits with one specific cue plus everyday basics easier to filter while retaining all evidence in cues. A focus is not an approval. Exact and alias matches are distinct from inherited holder names and weaker family hints. Nine conflicts in the first study involved variant counts. The collector preserves conflicting values and blocks inheritance through those definitions.
+
+For disjoint completed datasets from the same build use `python combine.py local/combined local/set1 local/set2` then classify and generate the viewer in local/combined. Copy any desired prior readback CSV into the combined directory before classification. Keep raw inputs local, review the scope CSV yourself, and never load scripts supplied by an untrusted source.

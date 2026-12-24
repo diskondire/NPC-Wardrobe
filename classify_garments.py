@@ -110,8 +110,17 @@ def summarize(items):
         if not item['name']:
             continue
         (weaker if 'hint' in item['evidence'] else named).append(item['name'])
+    if not cues and any(re.search(r'\b(jean shorts|sun dress|cropped tank top)\b', n, re.I) for n in named):
+        cues = ['casual']
+        hints = [h for h in hints if h!='casual']
     status = 'mixed' if len(cues)>1 else (cues[0] if cues else 'unclassified')
-    return dict(style=status, cues=' | '.join(cues), weaker_cues=' | '.join(hints),
+    # Keep mixed evidence intact. Offer a secondary filter for specific cues
+    # paired only with everyday basics such as a tee or sneakers.
+    distinctive = sorted(set(cues)-{'casual'})
+    focus = distinctive[0] if len(distinctive)==1 else status
+    if status=='unclassified' and 'Skirts' in groups and 'Blouse Shirt' in ' '.join(named):
+        hints = sorted(set(hints)|{'office separates'})
+    return dict(style=status, focus=focus, cues=' | '.join(cues), weaker_cues=' | '.join(hints),
                 categories=' | '.join(groups), names=' | '.join(named), name_hints=' | '.join(weaker),
                 components=len(items), clothing_and_accessories=len(clothing), named=len(named),
                 base_appearance=sum(i['kind']=='base appearance' for i in items),
