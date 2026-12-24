@@ -38,3 +38,11 @@ for look in db.looks(key, category="Shoes"):
 Use include_all=True on components to include body parts and unidentified components. The default omits those. An unrecognized component can still be a garment. The focus column makes outfits with one specific cue plus everyday basics easier to filter while retaining all evidence in cues. A focus is not an approval. Exact and alias matches are distinct from inherited holder names and weaker family hints. Nine conflicts in the first study involved variant counts. The collector preserves conflicting values and blocks inheritance through those definitions.
 
 For disjoint completed datasets from the same build use `python combine.py local/combined local/set1 local/set2` then classify and generate the viewer in local/combined. Copy any desired prior readback CSV into the combined directory before classification. Keep raw inputs local, review the scope CSV yourself, and never load scripts supplied by an untrusted source.
+
+## Validation snapshot
+
+On GTA VI 1.0.2.1 with VISE 0.9.7 in offline single-player, a previous 688-model inventory yielded 15,863 looks. The follow-up read added 963 models with 5,600 looks. The combined pass resolved 645,344 component occurrences across 21,463 model/outfit pairs. No new NPCs were created. Another 833 held models returned 8,451 list entries without clothing requests. Forty-six queried keys remained unresolved. Eleven other names lacked a VISE key. Missing lists are not evidence of empty wardrobes.
+
+The classifier found cues for 20,128 outfits including 5,250 with multiple cues. The optional focus filter retained 416 mixed results after setting aside generic casual cues alongside one more specific cue. There were 1,335 unclassified outfits and 11 conflicting definitions. None of the 963 new models were spawn-tested by this procedure. Of 1,104 earlier readback combinations, 1,092 matched all pairs. Seven differed in hair or hair color and five in unnamed components. Do not treat a kit as proof of appearance in gameplay.
+
+This snapshot is a local experiment. Results depend on game and plugin versions. The full-speed reader can cause frame hitches. The code and local exports remain separate.
