@@ -44,3 +44,30 @@ The style column preserves mixed cues. The focus column prioritizes a single spe
 To compare historical observations, put Appearance-evidence.csv in the export folder before classification. It needs key, outfit, pairs and times. The comparison preserves duplicate counts.
 
 To combine disjoint completed exports for the same build, run `python combine.py local/combined local/set1 local/set2`. Classify and generate the viewer using local/combined as the folder.
+
+## Use the results without Python in the game
+
+Python is a build-time dependency. A mod can use a small generated file instead of importing the reader or running a Python process. From the repository root, after the first export, choose one of these examples.
+
+```powershell
+python export_looks.py local 0x05FE32FB3876D61D local/looks.luau --outfit 0x0340C39B
+python export_looks.py local 0x05FE32FB3876D61D local/looks.json --category Shoes
+```
+
+Use --cue formal to include looks containing a formal cue, including mixed looks. The exporter refuses to overwrite existing files. Review the chosen entries and applicable distribution terms before packaging any generated data.
+
+| Consumer | How to use it |
+| --- | --- |
+| VISE Luau script | Place the generated module in the script's library folder and import it with require. |
+| C++ trainer or desktop viewer | Parse the JSON array with the project's own JSON library. Keep model and pair values as strings until conversion to unsigned 64-bit integers. |
+| Python catalogue or editor | Import Wardrobe directly as shown above. |
+
+Each record contains model, outfit and an ordered pairs array. The Luau module returns the 32-bit outfit ID as a number. JSON keeps it as a hex string. Both preserve 64-bit keys as strings. Use all pairs for reconstruction, including body parts. Do not remove duplicates silently.
+
+```luau
+local looks = require("looks")
+local selected = looks[1]
+vise.log(string.format("%s has %d parts", selected.model, #selected.pairs))
+```
+
+This module contains data only. A trainer still owns asset streaming, character creation, application, readback and cleanup. Applying a rebuilt collection can leave the reported outfit ID empty. Compare the complete item and variant pairs.

@@ -8,6 +8,7 @@ Find a GTA VI character’s predefined outfits and inspect their clothing before
 | --- | --- |
 | Try one character in my own game | [First export](docs/quickstart.md) |
 | Search by garment or style | [Python examples and CSV fields](docs/api.md) |
+| Use the data in a Luau or C++ mod | [Export a small module or JSON file](docs/api.md#use-the-results-without-python-in-the-game) |
 | Add outfit browsing to a trainer | [Trainer integration notes](docs/trainers.md) |
 | Check how reliable the results are | [Findings and limitations](docs/findings.md) |
 
