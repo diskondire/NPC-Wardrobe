@@ -1,0 +1,53 @@
+{
+  "reference": "S45",
+  "date": "2026-12-25",
+  "game": "1.0.2.1",
+  "vise": "0.9.10",
+  "model": "0x734F1CA9F10EB25C",
+  "outfit": "0xAB2E90FC",
+  "model_name": "a_m_x_aa_swampfolk_casual_mixed_low_00",
+  "kit": "0xE72FCB35",
+  "root": "0xDA5CDC18",
+  "pair_sha256": "00ac277ccb151b160447e93ee04ee6a876714ce860356f64445b8671a8904244",
+  "outcome": "incompatible_exact_readback",
+  "expected": 41,
+  "observed": 40,
+  "missing": [
+    "0x44E21C9020807E05"
+  ],
+  "extra": [],
+  "duplicates": [],
+  "common_order_preserved": true,
+  "retained_same_slot": "0x44E21C90E2BC027D",
+  "slot": "0x9A87FA45",
+  "request_held": true,
+  "appearance_loaded": true,
+  "target_ms": [
+    250,
+    500,
+    750,
+    1000
+  ],
+  "elapsed_ms_by_trial": [
+    [
+      252.795,
+      506.32,
+      758.904,
+      1015.657
+    ],
+    [
+      261.407,
+      524.966,
+      763.054,
+      1024.125
+    ],
+    [
+      264.031,
+      509.178,
+      755.502,
+      1004.046
+    ]
+  ],
+  "cleanup_confirmed": 3,
+  "private_log_sha256": "a42af92a247a27de59e332074a11e1ba20cebd0277c07f2ad9aed43a928e2698"
+}

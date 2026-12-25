@@ -2,6 +2,14 @@
 
 [Project home](../README.md) · [Catalogue methodology](findings.md) · [SDK](../sdk/README.md)
 
+## Native exception S45 · 25 December 2026
+
+[Pair-level evidence](../research/native-readback-S45.json) for GTA VI 1.0.2.1 and VISE 0.9.10. Keep the original kit, shortlist and offline results intact. For exact passenger readback, exclude only the recorded model and outfit together. Match the canonical ASCII model/outfit string with a slash between the two 0x-prefixed uppercase keys to reproduce the SHA-256 reference.
+
+Group 3 rider 2 failed the first check. The original ride recorded no component delta. Three subsequent isolated hidden subjects in the same process each rebuilt all 41 pairs before application. Keep the model, original request and collection loaded and copy a fresh snapshot on the first tick at or after 250, 500, 750 and 1,000 ms from application. All 12 terminated copies returned the same 40 ordered pairs. Item 15 was absent while item 17 survived in their shared unnamed slot. Deletion was confirmed and releases completed after each trial.
+
+In 1,104 older comparisons, eight other looks had 11 slot overlaps. Each lost the earlier entry. A conflict during application or readback is plausible. The test does not establish a visual defect or justify filtering other looks by slot. Recheck this exact pair on changed builds with the same retained protocol before reconsidering it.
+
 ## RydeME handoff
 
 - Use the existing 1,651-model, 21,463-outfit catalogue as an offline source. Select records by model key **and** outfit ID. These counts describe wardrobe coverage only.
